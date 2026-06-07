@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="amdocs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simple Student Admission Process</title>
+  <meta name="description" content="Simple student admission process steps with a quick enquiry/apply form." />
+  <style>
+    /* ========= THEME (Amdocs-like vibrant, applies to whole page) ========= */
+    :root{
+      --text:#0f1228; --muted:#667189; --bg:#ffffff; --bg-2:#f7f9fe;
+      --grad-1: linear-gradient(135deg,#ff4d8d 0%,#ff8a3d 45%,#8d5cff 100%);
+      --grad-2: linear-gradient(135deg,#8d5cff 0%,#ff4d8d 55%,#ff8a3d 100%);
+      --card:#ffffff; --card-border:#e6eaf4;
+      --radius:14px; --shadow-1:0 12px 32px rgba(12,23,52,.12); --shadow-2:0 8px 22px rgba(12,23,52,.10);
+      --maxw: 980px;
+    }
+    html[data-theme="amdocs-dark"]{
+      --text:#e9eef7; --muted:#a9b1c1; --bg:#0b1020; --bg-2:#11182b;
+      --grad-1: linear-gradient(135deg,#ff4d8d 0%,#ff8a3d 45%,#7c66ff 100%);
+      --grad-2: linear-gradient(135deg,#7c66ff 0%,#ff4d8d 55%,#ff8a3d 100%);
+      --card:#0f162a; --card-border:#1f2a45;
+      --shadow-1:0 14px 34px rgba(0,0,0,.36); --shadow-2:0 10px 24px rgba(0,0,0,.28);
+    }
+    html,body,.card,.btn,.input,.select{transition: background-color .35s ease, color .35s ease, border-color .35s ease, box-shadow .35s ease, filter .35s ease;}
+
+    /* ========= BASE ========= */
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.6}
+    .container{max-width:var(--maxw);margin:0 auto;padding:0 16px}
+    h1,h2,h3{margin:0 0 8px}
+    .lead{color:var(--muted)}
+    a{text-decoration:none;color:inherit}
+
+    /* ========= HERO ========= */
+    .hero{padding:28px 0 10px;background:var(--bg)}
+    .headline{
+      background: var(--grad-1); color:#fff; border-radius:18px; padding:20px 18px; box-shadow: var(--shadow-1);
+      display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    }
+    .headline h1{font-size: clamp(22px, 3.6vw, 34px); margin-bottom:4px}
+    .actions{display:flex; gap:10px; flex-wrap:wrap}
+    .btn{
+      display:inline-block; height:44px; padding:0 16px; border-radius:12px; border:none; cursor:pointer; font-weight:700;
+      box-shadow: var(--shadow-2);
+    }
+    .btn--light{background:#fff; color:#0f1228}
+    .btn--ghost{background:transparent; border:1px solid rgba(255,255,255,.7); color:#fff}
+
+    /* ========= TIMELINE (SIMPLE) ========= */
+    .process{padding:22px 0}
+    .card{
+      background: var(--card); border: 1px solid var(--card-border);
+      border-radius: 16px; box-shadow: var(--shadow-2); padding: 16px;
+    }
+    .steps{list-style:none; padding:0; margin:0; display:grid; gap:12px}
+    .step{
+      display:grid; grid-template-columns: 42px 1fr; gap:12px; align-items:flex-start;
+      padding:12px; border-radius:14px; border:1px dashed var(--card-border); background: var(--bg-2);
+    }
+    .badge{
+      width:42px; height:42px; border-radius:12px; display:grid; place-items:center; font-weight:800; color:#fff;
+      background: var(--grad-2); box-shadow: 0 6px 16px rgba(0,0,0,.18);
+    }
+    .step h3{margin:0 0 4px}
+    .muted{color:var(--muted); font-size: 14px}
+
+    /* ========= SIDE FORM ========= */
+    .grid{display:grid; gap:14px; grid-template-columns: 2fr 1fr}
+    .panel{position:sticky; top:12px}
+    .input,.select, textarea{
+      width:100%; height:44px; border-radius:12px; border:1px solid var(--card-border); background: var(--card);
+      color: var(--text); padding: 0 12px; box-shadow: 0 2px 8px rgba(0,0,0,.04); outline:none;
+    }
+    textarea{height:100px; padding:10px 12px; resize:vertical}
+    .btn--primary{background: var(--grad-2); color:#fff}
+
+    /* ========= FOOTER ========= */
+    .footer{padding:24px 0; color:var(--muted); text-align:center}
+
+    /* ========= FLOATING THEME BUTTON ========= */
+    .theme-fab{
+      position:fixed; right:16px; bottom:16px; width:52px; height:52px; border-radius:50%; border:none;
+      background: var(--grad-2); color:#fff; display:grid; place-items:center; box-shadow: var(--shadow-2); cursor:pointer;
+    }
+
+    /* ========= RESPONSIVE ========= */
+    @media (max-width: 860px){
+      .grid{grid-template-columns: 1fr}
+    }
+    @media print{
+      .theme-fab,.actions .btn--ghost{display:none !important}
+      .headline{border:1px solid #ccc}
+    }
+  </style>
+</head>
+<body>
+  <!-- ============== HERO ============== -->
+  <header class="hero">
+    <div class="container">
+      <div class="headline">
+        <div>
+          <h1>Simple Student Admission Process</h1>
+          <p class="lead">Follow these easy steps to apply and get admitted.</p>
+        </div>
+        <div class="actions">
+          <a href="#form" class="btn btn--light">Quick Enquiry</a>
+          <button class="btn btn--ghost" id="printBtn" title="Print or Save as PDF">Print / Save PDF</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============== CONTENT ============== -->
+  <main class="container process">
+    <div class="grid">
+      <!-- LEFT: STEPS -->
+      <section class="card" aria-labelledby="title-steps">
+        <h2 id="title-steps" style="margin-bottom:10px;">Step-by-step Process</h2>
+        <ol class="steps" id="stepsList">
+          <!-- Steps will be injected by JS (you can edit the array below) -->
+        </ol>
+      </section>
+
+      <!-- RIGHT: QUICK FORM -->
+      <aside class="panel">
+        <form class="card" id="form" novalidate>
+          <h2 style="margin-bottom:8px;">Quick Enquiry</h2>
+          <p class="muted" style="margin-top:-4px;">We’ll connect with you within 1–2 business days.</p>
+          <div style="display:grid; gap:10px; margin-top:10px;">
+            <input class="input" name="name" placeholder="Student / Parent Name" required />
+            <input class="input" type="tel" name="phone" placeholder="Phone (+91 XXXXX XXXXX)" required />
+            <input class="input" type="email" name="email" placeholder="Email (optional)" />
+            <select class="select" name="class">
+              <option value="">Applying for Class</option>
+              <option>Nursery</option><option>KG</option>
+              <option>Grade 1</option><option>Grade 2</option><option>Grade 3</option>
+              <option>Grade 4</option><option>Grade 5</option><option>Grade 6</option>
+              <option>Grade 7</option><option>Grade 8</option><option>Grade 9</option>
+              <option>Grade 10</option><option>Grade 11</option><option>Grade 12</option>
+            </select>
+            <textarea name="message" placeholder="Any note (optional)"></textarea>
+            <button class="btn btn--primary" type="submit">Send Enquiry</button>
+          </div>
+          <p class="muted" style="font-size:12px; margin-top:8px;">We respect your privacy and use details only for admissions.</p>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ============== FOOTER ============== -->
+  <footer class="footer">
+    <div class="container">
+      © <span id="year"></span> Your School Name. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Theme Toggle -->
+  <button class="theme-fab" id="themeFab" title="Toggle theme">🌈</button>
+
+  <script>
+    // ===== Data: SUPER SIMPLE ADMISSION STEPS (Edit here if needed) =====
+    const ADMISSION_STEPS = [
+      {
+        n: 1,
+        title: "Enquiry & Information",
+        text: "Fill the enquiry form or call the school to get details about curriculum, fees, and available seats."
+      },
+      {
+        n: 2,
+        title: "Campus Visit / Virtual Meet",
+        text: "Visit the campus for a guided tour (or a virtual meeting). Understand facilities and policies."
+      },
+      {
+        n: 3,
+        title: "Application Form & Documents",
+        text: "Submit the application with basic documents: birth certificate, previous report card (if any), photos, address proof."
+      },
+      {
+        n: 4,
+        title: "Interaction / Assessment",
+        text: "Short interaction with the child and parents (and an age‑appropriate assessment for higher grades)."
+      },
+      {
+        n: 5,
+        title: "Admission Offer & Fee Payment",
+        text: "If selected, you’ll receive an offer. Pay the admission & term fees within the stipulated timeline."
+      },
+      {
+        n: 6,
+        title: "Enrollment & Orientation",
+        text: "Collect admission receipt, ID, and timetable. Attend orientation and join on the notified start date."
+      }
+    ];
+
+    // ===== Render Steps =====
+    const stepsList = document.getElementById('stepsList');
+    function renderSteps(){
+      stepsList.innerHTML = ADMISSION_STEPS.map(step => `
+        <li class="step">
+          <div class="badge">${step.n}</div>
+          <div>
+            <h3>${step.title}</h3>
+            <p class="muted">${step.text}</p>
+          </div>
+        </li>
+      `).join('');
+    }
+    renderSteps();
+
+    // ===== Theme Toggle (Global) =====
+    const themeFab = document.getElementById('themeFab');
+    (function initTheme(){
+      const stored = localStorage.getItem('site_theme') || 'amdocs';
+      setTheme(stored);
+      themeFab.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') || 'amdocs';
+        setTheme(current === 'amdocs' ? 'amdocs-dark' : 'amdocs');
+      });
+      function setTheme(mode){
+        document.documentElement.setAttribute('data-theme', mode);
+        localStorage.setItem('site_theme', mode);
+        themeFab.textContent = mode === 'amdocs' ? '🌈' : '🌙';
+        document.body.style.transition = 'filter .3s ease';
+        document.body.style.filter = 'saturate(1.05)';
+        setTimeout(()=>document.body.style.filter='saturate(1)',200);
+      }
+    })();
+
+    // ===== Year & Print =====
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+    // ===== Simple Form Handler (no backend) =====
+    document.getElementById('form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const form = e.currentTarget;
+      const requiredInvalid = [...form.querySelectorAll('[required]')].some(i => !i.value.trim());
+      if (requiredInvalid) { alert('Please fill the required fields (Name & Phone).'); return; }
+      const data = Object.fromEntries(new FormData(form).entries());
+      console.log('Admission enquiry:', data);
+      alert('Thank you! Your enquiry has been sent. We will contact you soon.');
+      form.reset();
+    });
+  </script>
+</body>
+</html>

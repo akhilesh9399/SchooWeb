@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="amdocs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Our School | Indo American School</title>
+
+<style>
+/* ==== GLOBAL THEME (Amdocs Inspired) ==== */
+:root{
+  --bg:#ffffff; --text:#1a1c2c; --muted:#6c758f;
+  --card:#ffffff; --card-border:#e5e7f0;
+  --grad:linear-gradient(135deg,#ff4d8d,#ff8a3d 40%,#8d5cff 100%);
+  --shadow:0 10px 20px rgba(0,0,0,.12);
+  --radius:20px;
+}
+html[data-theme="dark"]{
+  --bg:#0c1020; --text:#e6e9f5; --muted:#aab1c7;
+  --card:#141b2c; --card-border:#23304b;
+  --grad:linear-gradient(135deg,#7c66ff,#ff4da7 35%,#ff8b3d 100%);
+}
+
+/* ==== BASE ==== */
+*{box-sizing:border-box;font-family:"Poppins",sans-serif;}
+body{margin:0;background:var(--bg);color:var(--text);line-height:1.6;}
+h1,h2,p{margin:0;}
+.container{max-width:900px;margin:0 auto;padding:20px;}
+
+/* ==== HERO ==== */
+.hero{
+  background:var(--grad); color:white; padding:40px 20px;
+  border-radius:0 0 var(--radius) var(--radius); text-align:center;
+  box-shadow: var(--shadow);
+}
+.hero h1{font-size:32px;margin-bottom:8px;}
+.hero p{opacity:0.9}
+
+/* ==== ABOUT CARD ==== */
+.card{
+  background:var(--card); padding:24px; margin-top:30px;
+  border-radius:var(--radius); border:1px solid var(--card-border);
+  box-shadow: var(--shadow);
+}
+.card h2{margin-bottom:12px;font-size:24px;}
+.card p{margin-bottom:12px;color:var(--text);}
+ul{padding-left:18px;}
+li{margin-bottom:10px;color:var(--text);}
+
+/* ==== THEME BUTTON ==== */
+.theme-btn{
+  position:fixed; right:18px; bottom:18px;
+  width:48px; height:48px; border:none; border-radius:50%;
+  background:var(--grad); color:#fff;
+  cursor:pointer; font-size:20px;
+  box-shadow: var(--shadow);
+}
+
+/* ==== FOOTER ==== */
+.footer{padding:20px;text-align:center;color:var(--muted);font-size:14px;}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <h1>About Indo American School</h1>
+  <p>Where learning becomes joyful, meaningful, and future-ready.</p>
+</header>
+
+<!-- ================= MAIN CONTENT ================= -->
+<div class="container">
+  <div class="card">
+    <h2>Who We Are</h2>
+    <p>
+      Indo American School is a modern, student‑centered institution dedicated to 
+      providing quality education through global teaching standards. We focus on 
+      academics, creativity, sports, discipline, and character development.
+    </p>
+
+    <h2>Our Vision</h2>
+    <p>
+      To empower every student with knowledge, confidence, and values to become 
+      responsible global citizens.
+    </p>
+
+    <h2>Our Mission</h2>
+    <ul>
+      <li>Provide high‑quality, affordable education.</li>
+      <li>Create a safe, caring, and inspiring learning environment.</li>
+      <li>Encourage curiosity, creativity, and problem‑solving.</li>
+      <li>Focus on holistic development — mind, body, and character.</li>
+      <li>Prepare students for future academic and real‑life success.</li>
+    </ul>
+
+    <h2>Why Choose Us?</h2>
+    <ul>
+      <li>Experienced and caring teachers.</li>
+      <li>Smart classrooms and well‑equipped laboratories.</li>
+      <li>Sports, cultural activities, and leadership programs.</li>
+      <li>Personal attention to every child.</li>
+      <li>Strong parent‑school communication.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<div class="footer">
+  © <span id="year"></span> Indo American School. All Rights Reserved.
+</div>
+
+<!-- ================= THEME BUTTON ================= -->
+<button class="theme-btn" id="themeBtn">🌈</button>
+
+<script>
+// Year
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// Theme toggle
+const btn = document.getElementById("themeBtn");
+btn.addEventListener("click", () => {
+  const current = document.documentElement.getAttribute("data-theme");
+  const next = current === "amdocs" ? "dark" : "amdocs";
+  document.documentElement.setAttribute("data-theme", next);
+  btn.textContent = next === "amdocs" ? "🌈" : "🌙";
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="amdocs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Eligibility | Indo American School</title>
+
+<style>
+/* ==== GLOBAL THEME (Amdocs Inspired) ==== */
+:root{
+  --bg:#ffffff; --text:#1a1c2c; --muted:#6c758f;
+  --card:#ffffff; --card-border:#e5e7f0;
+  --grad:linear-gradient(135deg,#ff4d8d,#ff8a3d 45%,#8d5cff 100%);
+  --shadow:0 10px 22px rgba(0,0,0,.12);
+  --radius:18px;
+}
+html[data-theme="dark"]{
+  --bg:#0c1020; --text:#e6e9f5; --muted:#aab1c7;
+  --card:#11182c; --card-border:#1e2a47;
+  --grad:linear-gradient(135deg,#7c66ff,#ff4da7 45%,#ff8b3d 100%);
+}
+*{box-sizing:border-box;font-family:"Poppins",sans-serif;}
+body{margin:0;background:var(--bg);color:var(--text);line-height:1.6;}
+
+/* ==== HEADER ==== */
+.header{
+  padding:20px; text-align:center;
+  background:var(--grad); color:#fff;
+  border-radius:0 0 20px 20px; box-shadow:var(--shadow);
+}
+.header h1{margin:0; font-size:28px;}
+.header p{margin:5px 0 0; opacity:.9;}
+
+/* ==== CARD ==== */
+.container{
+  max-width:800px; margin:40px auto; padding:0 18px;
+}
+.card{
+  background:var(--card); border:1px solid var(--card-border);
+  border-radius:var(--radius); padding:24px; box-shadow:var(--shadow);
+}
+.card h2{margin:0 0 14px; font-size:22px;}
+ul{padding-left:18px;}
+li{margin-bottom:10px; color:var(--text);}
+
+/* ==== THEME BUTTON ==== */
+.theme-btn{
+  position:fixed; right:20px; bottom:20px;
+  width:50px; height:50px; border:none; border-radius:50%;
+  background:var(--grad); color:#fff; cursor:pointer;
+  font-size:20px; box-shadow:var(--shadow);
+}
+
+/* ==== FOOTER ==== */
+.footer{
+  text-align:center; padding:20px; margin-top:30px;
+  color:var(--muted); font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <h1>Eligibility Criteria</h1>
+  <p>Indo American School — Simple & Clear Requirements</p>
+</header>
+
+<!-- ===== CONTENT ===== -->
+<div class="container">
+  <div class="card">
+    <h2>Student Eligibility for Admission</h2>
+    <ul>
+      <li><strong>Nursery:</strong> Child should be <b>3+ years</b> by 31st March.</li>
+      <li><strong>KG:</strong> Child should be <b>4+ years</b>.</li>
+      <li><strong>Grade 1:</strong> Minimum <b>5–6 years</b> with basic reading/writing skills.</li>
+      <li><strong>Grades 2–8:</strong> Previous class report card + short interaction.</li>
+      <li><strong>Grades 9–12:</strong> Previous academic record + a basic subject test.</li>
+      <li>Student must submit <b>birth certificate</b> & <b>address proof</b>.</li>
+      <li>Transfer Certificate (TC) required for Grade 2 and above.</li>
+      <li>Vaccination record (optional but recommended).</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div class="footer">
+  © <span id="year"></span> Indo American School. All Rights Reserved.
+</div>
+
+<!-- ===== THEME BUTTON ===== -->
+<button class="theme-btn" id="themeToggle">🌈</button>
+
+<script>
+// Year
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// Theme toggle
+const themeBtn = document.getElementById("themeToggle");
+themeBtn.addEventListener("click", () => {
+  const current = document.documentElement.getAttribute("data-theme");
+  const next = current === "amdocs" ? "dark" : "amdocs";
+  document.documentElement.setAttribute("data-theme", next);
+  themeBtn.textContent = next === "amdocs" ? "🌈" : "🌙";
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="amdocs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Indo American School — Fee Structure (Nursery to Grade 12)</title>
+  <meta name="description" content="Complete school fee structure from Nursery to Grade 12 with totals, optional charges, filters, and print-ready format." />
+
+  <style>
+    /* ================= THEME (Amdocs-inspired, full-site) ================= */
+    :root{
+      --text:#0e1020; --muted:#5c6470; --bg:#ffffff; --bg-2:#f7f8fb;
+      --grad-1: linear-gradient(135deg,#ff4d8d 0%,#ff8a3d 45%,#8d5cff 100%);
+      --grad-2: linear-gradient(135deg,#8d5cff 0%,#ff4d8d 55%,#ff8a3d 100%);
+      --card:#fff; --card-border:#e7e9f2; --radius:14px;
+      --shadow-1:0 12px 32px rgba(12,23,52,.12); --shadow-2:0 8px 22px rgba(12,23,52,.10);
+      --maxw: 1180px; --nav-h: 72px;
+    }
+    html,body{transition: background-color .35s ease, color .35s ease;}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.6}
+    h1,h2,h3{margin:0 0 10px}
+    a{text-decoration:none;color:inherit}
+
+    /* ================= Header / Controls ================= */
+    .page{
+      max-width: var(--maxw); margin: 24px auto 80px; padding: 0 16px;
+    }
+    .hero{
+      background: var(--grad-1); color:#fff; border-radius: 18px; padding: 24px;
+      box-shadow: var(--shadow-1);
+    }
+    .hero h1{font-size: clamp(22px, 3.2vw, 34px); margin-bottom: 4px}
+    .hero p{opacity:.95; margin: 0}
+    .toolbar{
+      margin-top: 14px; display: grid; gap: 10px;
+      grid-template-columns: 1fr 1fr 1fr auto;
+    }
+    .input, .select, .btn{
+      height: 44px; border-radius: 12px; border:1px solid var(--card-border);
+      padding: 0 12px; background: #fff; color: var(--text); outline: none;
+      box-shadow: 0 2px 8px rgba(0,0,0,.04);
+    }
+    .btn{
+      background: var(--grad-2); color:#fff; border:none; cursor: pointer;
+      font-weight: 600;
+    }
+    .btn--soft{
+      background:#fff; border:1px solid var(--card-border); color:var(--text);
+    }
+    .toggles{
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top: 10px;
+    }
+    .chip{
+      display:inline-flex; align-items:center; gap:8px; background:#fff; border:1px solid var(--card-border);
+      border-radius: 999px; padding: 8px 12px; cursor:pointer; user-select:none;
+      box-shadow: 0 2px 8px rgba(0,0,0,.04);
+    }
+    .chip input{accent-color:#6b2bf1}
+    .legend{font-size:12px; color:var(--muted)}
+
+    /* ================= Fee Table ================= */
+    .card{
+      margin-top: 16px; background: var(--card); border:1px solid var(--card-border);
+      border-radius: 16px; box-shadow: var(--shadow-2); overflow: hidden;
+    }
+    .table-wrap{ width:100%; overflow:auto; }
+    table{ width:100%; border-collapse: collapse; }
+    thead th{
+      position: sticky; top: 0; z-index: 2;
+      background: var(--bg-2); color: var(--text); font-weight: 700;
+      text-align: left; padding: 12px; border-bottom: 1px solid var(--card-border);
+    }
+    tbody td{
+      padding: 12px; border-bottom: 1px solid var(--card-border);
+      vertical-align: top;
+    }
+    tbody tr:hover{ background: #fafbff; }
+    .cls{ font-weight: 700; }
+    .num{ text-align: right; white-space: nowrap; }
+    .muted{ color: var(--muted); font-size: 12px; }
+    .badge{
+      display:inline-block; padding: 4px 8px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: #f2f4ff; color:#3d2cff; border:1px solid #e6eaff;
+    }
+
+    /* row total pill */
+    .total{
+      display:inline-flex; align-items:center; gap:8px; padding: 8px 10px; border-radius: 10px;
+      background: #0f172a; color:#fff; font-weight:700; box-shadow: 0 4px 12px rgba(15,23,42,.2);
+    }
+    .total .break{ display:block; color:#c7d2fe; font-size:11px; font-weight:500; }
+
+    /* Notes */
+    .notes{
+      margin-top: 12px; font-size: 13px; color: var(--muted);
+      display: flex; gap: 12px; flex-wrap: wrap;
+    }
+
+    /* ================= Footer actions ================= */
+    .actions{
+      margin-top: 16px; display:flex; gap:10px; flex-wrap:wrap;
+    }
+
+    /* ================= Responsive ================= */
+    @media (max-width: 900px){
+      .toolbar{ grid-template-columns: 1fr 1fr; }
+    }
+    @media print{
+      body{ background:#fff; }
+      .hero, .actions, .toggles{ display:none !important; }
+      .page{ margin:0; max-width:100%; padding:0; }
+      table{ font-size: 12px; }
+      thead th{ background:#f0f0f0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .total{ background:#000 !important; color:#fff !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <!-- =================== HEADER =================== -->
+    <div class="hero">
+      <h1>Fee Structure — Nursery to Grade 12</h1>
+      <p>Indo American School (Academic Year <span id="ay"></span>)</p>
+
+      <div class="toolbar">
+        <input id="search" class="input" placeholder="Search class or note (e.g., Grade 8, lab)" />
+        <select id="classFilter" class="select">
+          <option value="ALL">All Classes</option>
+        </select>
+        <select id="viewMode" class="select" title="Show monthly or annualized view">
+          <option value="annual">Show Annual Total</option>
+          <option value="monthly">Show Monthly View</option>
+        </select>
+        <button id="btnPrint" class="btn" title="Print or Save as PDF">Print / Save PDF</button>
+      </div>
+
+      <div class="toggles">
+        <label class="chip" title="Include transport in totals">
+          <input type="checkbox" id="optTransport" checked />
+          Transport
+        </label>
+        <label class="chip" title="Include hostel in totals">
+          <input type="checkbox" id="optHostel" />
+          Hostel (Boarding)
+        </label>
+        <label class="chip" title="Include lab fees (Grades 6+ only)">
+          <input type="checkbox" id="optLab" checked />
+          Lab (VI+)
+        </label>
+        <span class="legend">All values in INR (₹). Tuition is monthly x 12 in annual view.</span>
+      </div>
+    </div>
+
+    <!-- =================== TABLE =================== -->
+    <div class="card">
+      <div class="table-wrap">
+        <table id="feeTable" aria-label="Fee structure table">
+          <thead>
+            <tr>
+              <th style="min-width:140px">Class</th>
+              <th>Admission<br><span class="muted">(one‑time)</span></th>
+              <th>Annual Fee<br><span class="muted">(yearly)</span></th>
+              <th>Tuition<br><span id="tuitionHeadHint" class="muted">(monthly × 12)</span></th>
+              <th>Activity<br><span class="muted">(yearly)</span></th>
+              <th>Exam<br><span class="muted">(yearly)</span></th>
+              <th>Lab (VI+)<br><span class="muted">(yearly)</span></th>
+              <th>Transport (opt.)<br><span class="muted">(yearly)</span></th>
+              <th>Hostel (opt.)<br><span class="muted">(yearly)</span></th>
+              <th>Total<br><span class="muted">(based on options)</span></th>
+            </tr>
+          </thead>
+          <tbody id="feeBody">
+            <!-- rows injected by JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="notes" id="notes">
+      <span>• <strong>Admission</strong> is charged only in first year or on re‑admission.</span>
+      <span>• <strong>Transport</strong> varies by route; values shown are average zone rates.</span>
+      <span>• <strong>Hostel</strong> includes boarding & meals (optional).</span>
+      <span>• <strong>Lab Fee</strong> applies from Grade 6 onwards.</span>
+    </div>
+
+    <div class="actions">
+      <button class="btn--soft input" id="resetFilters">Reset Filters</button>
+    </div>
+  </div>
+
+  <script>
+    /* ================= DATA (Edit here to change fees) ================= */
+    // Academic Year
+    const AY = (() => {
+      const d = new Date(); const y = d.getMonth() >= 3 ? d.getFullYear() : d.getFullYear() - 1;
+      return y + "–" + (y + 1);
+    })();
+
+    // Base fee model per class
+    // tuition is monthly; admission one-time; others yearly
+    const FEE_DATA = [
+      // Early Years
+      { cls: "Nursery",  admission: 15000, annual: 12000, tuition: 3500,  activity: 2500, exam: 1500, lab: 0,    transport: 18000, hostel: 0,    note:"Foundational years" },
+      { cls: "KG",       admission: 15000, annual: 13000, tuition: 3800,  activity: 2500, exam: 1500, lab: 0,    transport: 18000, hostel: 0,    note:"Kindergarten" },
+
+      // Primary
+      { cls: "Grade 1",  admission: 18000, annual: 15000, tuition: 4200,  activity: 3000, exam: 1800, lab: 0,    transport: 20000, hostel: 0,    note:"Primary" },
+      { cls: "Grade 2",  admission: 18000, annual: 15000, tuition: 4400,  activity: 3000, exam: 1800, lab: 0,    transport: 20000, hostel: 0,    note:"Primary" },
+      { cls: "Grade 3",  admission: 18000, annual: 16000, tuition: 4600,  activity: 3200, exam: 2000, lab: 0,    transport: 21000, hostel: 0,    note:"Primary" },
+      { cls: "Grade 4",  admission: 18000, annual: 16000, tuition: 4800,  activity: 3200, exam: 2000, lab: 0,    transport: 21000, hostel: 0,    note:"Primary" },
+      { cls: "Grade 5",  admission: 20000, annual: 17000, tuition: 5000,  activity: 3400, exam: 2200, lab: 0,    transport: 22000, hostel: 0,    note:"Upper Primary" },
+
+      // Middle (Lab applies)
+      { cls: "Grade 6",  admission: 22000, annual: 19000, tuition: 5600,  activity: 3600, exam: 2500, lab: 3000, transport: 23000, hostel: 95000, note:"Middle School (lab)" },
+      { cls: "Grade 7",  admission: 22000, annual: 19000, tuition: 5800,  activity: 3600, exam: 2500, lab: 3200, transport: 23000, hostel: 95000, note:"Middle School (lab)" },
+      { cls: "Grade 8",  admission: 22000, annual: 20000, tuition: 6000,  activity: 3800, exam: 2800, lab: 3500, transport: 24000, hostel: 98000, note:"Middle School (lab)" },
+
+      // Secondary
+      { cls: "Grade 9",  admission: 24000, annual: 22000, tuition: 6800,  activity: 4000, exam: 3200, lab: 4000, transport: 25000, hostel: 100000, note:"Secondary (lab)" },
+      { cls: "Grade 10", admission: 24000, annual: 22000, tuition: 7000,  activity: 4200, exam: 3500, lab: 4200, transport: 26000, hostel: 100000, note:"Secondary Board Yr" },
+
+      // Senior Secondary (streams may vary; sample average)
+      { cls: "Grade 11", admission: 26000, annual: 25000, tuition: 8200,  activity: 4500, exam: 3800, lab: 5000, transport: 28000, hostel: 110000, note:"Senior Secondary" },
+      { cls: "Grade 12", admission: 26000, annual: 25000, tuition: 8500,  activity: 4500, exam: 4000, lab: 5200, transport: 30000, hostel: 110000, note:"Senior Board Yr" },
+    ];
+
+    /* ================= Helpers ================= */
+    const el = id => document.getElementById(id);
+    const fmt = n => "₹ " + (n||0).toLocaleString("en-IN");
+    const inRangeLab = cls => {
+      // Lab for Grade 6 and above
+      return /Grade\s(6|7|8|9|10|11|12)/i.test(cls);
+    };
+
+    /* ================= Render Controls ================= */
+    el("ay").textContent = AY;
+
+    // Populate class filter
+    (function fillClassFilter(){
+      const sel = el("classFilter");
+      FEE_DATA.forEach(r => {
+        const opt = document.createElement("option");
+        opt.value = r.cls; opt.textContent = r.cls;
+        sel.appendChild(opt);
+      });
+    })();
+
+    /* ================= Render Table ================= */
+    const state = {
+      search: "", filter: "ALL",
+      includeTransport: true, includeHostel: false, includeLab: true,
+      viewMode: "annual" // or 'monthly'
+    };
+
+    const tbody = el("feeBody");
+    const tuitionHeadHint = el("tuitionHeadHint");
+
+    function rowMatches(r){
+      if (state.filter !== "ALL" && r.cls !== state.filter) return false;
+      if (state.search){
+        const s = state.search.toLowerCase();
+        const blob = `${r.cls} ${r.note||""}`.toLowerCase();
+        return blob.includes(s);
+      }
+      return true;
+    }
+
+    function computeTotals(r){
+      // tuition annual vs monthly view
+      const tuitionYear = r.tuition * 12;
+      const tuitionShown = state.viewMode === "monthly" ? r.tuition : tuitionYear;
+
+      // base annual components
+      const baseAnnual = r.annual + r.activity + r.exam;
+      const labPart = (state.includeLab && inRangeLab(r.cls)) ? r.lab : 0;
+      const transportPart = state.includeTransport ? r.transport : 0;
+      const hostelPart = state.includeHostel ? r.hostel : 0;
+
+      // Total (if monthly view is selected, total is still annualized to make comparison clear)
+      const annualTotal = r.admission + baseAnnual + tuitionYear + labPart + transportPart + hostelPart;
+
+      return {
+        tuitionShown, annualTotal, labPart, transportPart, hostelPart
+      };
+    }
+
+    function render(){
+      tbody.innerHTML = "";
+      tuitionHeadHint.textContent = state.viewMode === "monthly" ? "(monthly)" : "(monthly × 12)";
+
+      FEE_DATA.filter(rowMatches).forEach(r => {
+        const { tuitionShown, annualTotal, labPart, transportPart, hostelPart } = computeTotals(r);
+
+        const tr = document.createElement("tr");
+
+        tr.innerHTML = `
+          <td>
+            <div class="cls">${r.cls}</div>
+            <div class="muted">${r.note || ""}</div>
+          </td>
+          <td class="num">${fmt(r.admission)}</td>
+          <td class="num">${fmt(r.annual)}</td>
+          <td class="num">${fmt(tuitionShown)} ${state.viewMode==='monthly' ? '<span class="muted">/mo</span>' : ''}</td>
+          <td class="num">${fmt(r.activity)}</td>
+          <td class="num">${fmt(r.exam)}</td>
+          <td class="num">${inRangeLab(r.cls) ? fmt(r.lab) : '<span class="badge">N/A</span>'}</td>
+          <td class="num">${fmt(r.transport)}<div class="muted">opt.</div></td>
+          <td class="num">${r.hostel ? fmt(r.hostel) : '<span class="badge">N/A</span>'}<div class="muted">opt.</div></td>
+          <td class="num">
+            <span class="total">
+              ${fmt(annualTotal)}
+              <span class="break">
+                incl. ${state.includeTransport ? 'Transport' : 'No Transport'}
+                ${state.includeHostel ? ' + Hostel' : ''}
+                ${state.includeLab && inRangeLab(r.cls) ? ' + Lab' : ''}
+              </span>
+            </span>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    /* ================= Wire up controls ================= */
+    el("search").addEventListener("input", e => { state.search = e.target.value.trim(); render(); });
+    el("classFilter").addEventListener("change", e => { state.filter = e.target.value; render(); });
+    el("viewMode").addEventListener("change", e => { state.viewMode = e.target.value; render(); });
+
+    el("optTransport").addEventListener("change", e => { state.includeTransport = e.target.checked; render(); });
+    el("optHostel").addEventListener("change", e => { state.includeHostel = e.target.checked; render(); });
+    el("optLab").addEventListener("change", e => { state.includeLab = e.target.checked; render(); });
+
+    el("resetFilters").addEventListener("click", () => {
+      state.search = ""; el("search").value = "";
+      state.filter = "ALL"; el("classFilter").value = "ALL";
+      state.viewMode = "annual"; el("viewMode").value = "annual";
+      state.includeTransport = true; el("optTransport").checked = true;
+      state.includeHostel = false; el("optHostel").checked = false;
+      state.includeLab = true; el("optLab").checked = true;
+      render();
+    });
+
+    el("btnPrint").addEventListener("click", () => window.print());
+
+    // Initial render
+    render();
+  </script>
+</body>
+</html>

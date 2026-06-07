@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="amdocs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Indo American School – Varanasi</title>
+  <meta name="description" content="Indo American School, Varanasi — A modern, vibrant website with Amdocs-inspired accents, theme toggle, and a fullscreen gallery lightbox." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Scripts -->
+  <script defer src="script.js"></script>
+</head>
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="site-header">
+    <nav class="navbar" aria-label="Primary">
+      <a href="#top" class="brand" aria-label="Indo American School Home">
+        <img src="images/logo.png" alt="Indo American School logo" class="brand__logo-img" />
+        <div>
+          <div class="brand__text">Indo American School</div>
+          <div class="brand__subtitle">Varanasi</div>
+        </div>
+      </a>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navMenu">
+        <span class="hamburger__bar"></span>
+        <span class="hamburger__bar"></span>
+        <span class="hamburger__bar"></span>
+      </button>
+
+      <ul class="nav-links" id="navMenu">
+        <li class="nav-item has-dropdown">
+          <button class="nav-link" aria-expanded="false" aria-controls="dd-about">About</button>
+          <ul class="dropdown" id="dd-about" aria-hidden="true" role="menu">
+            <li role="none"><a role="menuitem" href="overView.html">Overview</a></li>
+            <li role="none"><a role="menuitem" href="vision.html">Vision &amp; Mission</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item has-dropdown">
+          <button class="nav-link" aria-expanded="false" aria-controls="dd-admissions">Admissions</button>
+          <ul class="dropdown" id="dd-admissions" aria-hidden="true" role="menu">
+            <li role="none"><a role="menuitem" href="process.html">Process</a></li>
+            <li role="none"><a role="menuitem" href="eligibity.html">Eligibility</a></li>
+            <li role="none"><a role="menuitem" href="feesStucture.html">Fee Structure</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item"><a class="nav-link as-link" href="#academics">Academics</a></li>
+        <li class="nav-item"><a class="nav-link as-link" href="#facilities">Facilities</a></li>
+        <li class="nav-item"><a class="nav-link as-link" href="#gallery">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link as-link" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ==================== HERO / SLIDER ==================== -->
+  <section id="top" class="hero" aria-label="Highlights">
+    <!-- Background school building photo -->
+    <div class="hero-bg">
+      <img src="images/Designer (1).png" alt="Indo American School campus" />
+    </div>
+    <div class="hero__overlay" aria-hidden="true"></div>
+
+    <div class="slider" aria-roledescription="carousel" aria-label="School Highlights" aria-live="polite">
+      <div class="slides">
+        <div class="slide is-active">
+          <img src="images/Designer (1).png" alt="Students learning collaboratively in smart classroom" />
+          <div class="slide__caption">
+            <h1>Learn. Lead. Inspire.</h1>
+            <p>Shaping futures with academic excellence and strong character.</p>
+            <a class="btn btn--accent" href="#admissions">Apply Now</a>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img src="images/background2.jpeg" alt="World-class laboratories and learning facilities" />
+          <div class="slide__caption">
+            <h1>World‑Class Facilities</h1>
+            <p>Smart classrooms, modern labs, athletics, arts, and leadership programs.</p>
+            <a class="btn btn--accent" href="#facilities">Explore Facilities</a>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img src="images/Designer.png" alt="Co-curricular activities at the campus grounds" />
+          <div class="slide__caption">
+            <h1>Beyond the Classroom</h1>
+            <p>Clubs, sports, arts &amp; service learning—built for whole‑child development.</p>
+            <a class="btn btn--accent" href="#gallery">View Gallery</a>
+          </div>
+        </div>
+      </div>
+
+      <button class="slider__btn prev" aria-label="Previous slide">❮</button>
+      <button class="slider__btn next" aria-label="Next slide">❯</button>
+      <div class="slider__dots" role="tablist" aria-label="Select slide"></div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN SECTIONS ==================== -->
+  <main>
+
+    <!-- ABOUT -->
+    <section id="about" class="section section--alt">
+      <div class="container">
+        <h2>About Indo American School</h2>
+        <p class="lead">A nurturing community for curiosity, creativity, leadership, and service.</p>
+        <div class="grid two">
+            <a href="overView.html">
+          <div class="card card--accent">
+            <h3>Overview</h3>
+            <p>We are a student‑centered community that blends rigorous academics with compassion, global perspectives, and real‑world skills.</p>
+          </div> 
+          </a>
+          <a href="vision.html">
+          <div class="card card--accent" id="about-vision">
+            <h3>Vision &amp; Mission</h3>
+            <p>Our vision is to develop responsible, resilient global citizens. Our mission embraces inquiry, integrity, empathy, and excellence.</p>
+          </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMISSIONS -->
+    <section id="admissions" class="section">
+      <div class="container">
+        <h2>Admissions</h2>
+        <div class="grid three">
+           <a href="process.html" style="text-decoration:none; color:inherit;">
+           <div class="card">
+           <h3>Process</h3>
+           <p>Submit enquiry, visit campus, assessment (if applicable), and application completion.</p>
+           </div>
+             </a>
+             <a href="eligibity.html">
+            <div class="card">
+            <h3>Eligibility</h3>
+            <p>Admissions open from KG to Grade 12 with age and prior record requirements.</p>
+          </div>
+          </a>
+           <a href="feesStucture.html">
+          <div class="card">
+            <h3>Fee Structure</h3>
+            <p>Transparent, competitive fee structure. Contact us for the latest details.</p>
+          </div>
+           </a>
+        </div>
+        <div style="margin-top:16px">
+          <a class="btn btn--accent" href="#contact">Start Your Admission</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACADEMICS -->
+    <section id="academics" class="section section--alt">
+      <div class="container">
+        <h2>Academics</h2>
+        <div class="grid three">
+          <div class="card">
+            <h3>Curriculum</h3>
+            <p>Balanced focus on languages, mathematics, sciences, social sciences, arts &amp; ICT.</p>
+          </div>
+          <div class="card">
+            <h3>Faculty</h3>
+            <p>Experienced educators who foster inquiry, collaboration, and critical thinking.</p>
+          </div>
+          <div class="card">
+            <h3>Academic Calendar</h3>
+            <p>Clear terms, ongoing assessments, projects, and enrichment opportunities.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FACILITIES -->
+    <section id="facilities" class="section">
+      <div class="container">
+        <h2>Facilities</h2>
+        <div class="grid three">
+          <div class="feature">
+            <img src="images/facility1.jpg" alt="School transport buses" />
+            <h3>Transport</h3>
+            <p>Safe, GPS‑enabled buses covering major routes.</p>
+          </div>
+          <div class="feature">
+            <img src="images/facility2.jpg" alt="School library reading area" />
+            <h3>Library</h3>
+            <p>Rich collection of books, journals, and digital resources.</p>
+          </div>
+          <div class="feature">
+            <img src="images/facility3.jpg" alt="Students practicing sports" />
+            <h3>Sports</h3>
+            <p>Professional coaching and well‑maintained athletics facilities.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY (UNIFORM THUMBS + FULLSCREEN POPUP) -->
+    <section id="gallery" class="section section--alt">
+      <div class="container">
+        <h2>Gallery</h2>
+
+        <div class="grid four gallery-grid">
+          <div class="g-wrap"><img class="g-item" src="images/img1.png" alt="Campus view 1" /></div>
+          <div class="g-wrap"><img class="g-item" src="images/img2.png" alt="Campus view 2" /></div>
+          <div class="g-wrap"><img class="g-item" src="images/img3.png" alt="Sports event" /></div>
+          <div class="g-wrap"><img class="g-item" src="images/img4.png" alt="Library reading area" /></div>
+          <div class="g-wrap"><img class="g-item" src="images/img5.png" alt="Science lab" /></div>
+          <div class="g-wrap"><img class="g-item" src="images/img6.png" alt="Art exhibition" /></div>
+          <div class="g-wrap"><img class="g-item" src="images/img7.png" alt="Classroom activity" /></div>
+          <div class="g-wrap"><img class="g-item" src="images/img8.png" alt="Cultural program" /></div>
+           <div class="g-wrap"><img class="g-item" src="images/img8.png" alt="Cultural program" /></div>
+            <div class="g-wrap"><img class="g-item" src="images/img9.png" alt="Cultural program" /></div>
+             <div class="g-wrap"><img class="g-item" src="images/img10.png" alt="Cultural program" /></div>
+              <div class="g-wrap"><img class="g-item" src="images/img11.png" alt="Cultural program" /></div>
+            <div class="g-wrap"><img class="g-item" src="images/img12.png" alt="Cultural program" /></div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="container">
+        <h2>Contact</h2>
+        <div class="grid two">
+          <div>
+            <p class="lead"><strong>Address:</strong> Varanasi, Uttar Pradesh</p>
+            <p><strong>Phone:</strong> <a href="tel:+919999999999">+91 99999 99999</a></p>
+            <p><strong>Email:</strong> <a href="mailto:info@indoamerican.edu.in">info@indoamerican.edu.in</a></p>
+            <p>Mon–Sat, 9:00 AM – 5:00 PM</p>
+          </div>
+          <form class="contact-form" id="mainContactForm" novalidate>
+            <div class="form-row">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" required />
+            </div>
+            <div class="form-row">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" placeholder="+91 XXXXXXXXXX" required />
+            </div>
+            <div class="form-row">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" />
+            </div>
+            <div class="form-row">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4" placeholder="Tell us about your enquiry..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn--accent">Send Enquiry</button>
+            <p class="form-note">We’ll call you back within 24 hours.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== LIGHTBOX (GALLERY FULLSCREEN) ==================== -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Image viewer">
+    <button class="lb-btn lb-close" id="lbClose" aria-label="Close">×</button>
+    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous image">❮</button>
+    <img id="lbImg" alt="Gallery image enlarged" />
+    <button class="lb-btn lb-next" id="lbNext" aria-label="Next image">❯</button>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="brand brand--footer">
+        <img src="images/logo.png" alt="Indo American School logo" class="brand__logo-img" />
+        <div>
+          <div class="brand__text">Indo American School</div>
+          <div class="brand__subtitle">Varanasi</div>
+          <p>© <span id="year"></span> Indo American School. All rights reserved.</p>
+        </div>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#admissions">Admissions</a></li>
+          <li><a href="#academics">Academics</a></li>
+          <li><a href="#facilities">Facilities</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contact</h4>
+        <p><a href="mailto:info@indoamerican.edu.in">info@indoamerican.edu.in</a></p>
+        <p><a href="tel:+919999999999">+91 99999 99999</a></p>
+      </div>
+    </div>
+  </footer>
+  <footer class="credit-bar">
+  <p class="credit-text">
+    Website Developed by <strong>Akhilesh Patel</strong><br>
+    <span class="contact-info">
+      📧 Email: mailto:akhileshinfluencer07@gmail.com</a> &nbsp; | &nbsp;
+      📞 Phone: tel:+919399523193 +919431492464</a>
+    </span>
+  </p>
+</footer>
+
+  <!-- Back-to-top arrow -->
+  <button class="to-top" id="toTop" aria-label="Scroll to top">↑</button>
+
+  <!-- THEME TOGGLE (applies to FULL website) -->
+  <button class="theme-fab" id="themeFab" aria-label="Toggle theme" title="Toggle theme">
+    <span class="theme-icon" id="themeIcon">🌈</span>
+  </button>
+</body>
+</html>
+<!-- ====== WEBSITE CREDITS & CONTACT INFO BAR ====== -->
